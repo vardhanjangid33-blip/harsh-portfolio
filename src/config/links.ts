@@ -4,7 +4,7 @@
 // placeholder such as [YOUR EMAIL] and the link does nothing.
 // ─────────────────────────────────────────────────────────────
 export const links = {
-  site: '', // your website's own address once it is live, e.g. 'https://example.com' (needed for the share image)
+  site: 'https://harsh-portfolio-gamma-eight.vercel.app', // your website's own address (used for the share image). Change it if you get a new domain
 
   email: 'harshjangid2323@gmail.com',
   linkedin: 'https://www.linkedin.com/in/harsh-vardhan-jangid-b53715376/',
