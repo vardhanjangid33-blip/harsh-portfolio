@@ -122,6 +122,13 @@ html:has(.slider[open]) { overflow: hidden; scrollbar-gutter: stable; background
 .flink { --u: 1; display: inline-block; }
 .flink::after { height: 1px; bottom: 5px; border-radius: 0; }
 
+/* Wider phones: the photo grows with the screen, so its box grows too and the hair is never cut.
+   Up to about 438px wide nothing changes. The arch and tags keep their distance from the bottom. */
+@media (max-width: 699.98px) {
+  .portrait { height: max(436px, min(100vw - 2 * var(--side), 532px) * 1.129); }
+  .arch { height: max(392px, 82%); }
+  .tag-l { top: calc(100% - 162px); } .tag-r { top: calc(100% - 73px); }
+}
 @media (min-width: 700px) {
   .graphics { grid-template-columns: repeat(4, 1fr); }
 }
