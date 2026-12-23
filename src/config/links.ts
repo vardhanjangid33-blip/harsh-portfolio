@@ -8,14 +8,14 @@ export const links = {
 
   email: 'harshjangid2323@gmail.com',
   linkedin: 'https://www.linkedin.com/in/harsh-vardhan-jangid-b53715376/',
-  resume: '/Harsh-Vardhan-Jangid-Resume.pdf', // this file is in the "public" folder
+  resume: '/Harsh_Vardhan_Jangid_Product_UIUX_Designer_Resume.pdf', // this file is in the "public" folder
 
   behance: 'https://www.behance.net/mrshareeboy',
   game: 'https://screenshot-spark-replica-2562.lovable.app',
 
   roadmate: 'https://www.behance.net/gallery/259503735/RoadMate-Roadside-Assistance-App-UIUX-Case-Study',
   milktrack: 'https://www.behance.net/gallery/257341033/Smart-Dairy-Management-Dashboard',
-  myclinic: 'https://www.behance.net/gallery/255560825/Patient-Management-App-Dashboard-UIUX-Design',
+  myclinic: 'https://www.behance.net/gallery/249486513/Doctor-Appointment-Healthcare-App-UXUI-Case-Study?platform=direct',
   furniture: 'https://www.behance.net/gallery/252263369/Furniture-E-commerce-Website-UXUI-Case-Study',
   healthy: 'https://www.behance.net/gallery/250076109/Healthy-Lifestyle-with-the-Digital-World?platform=direct',
 }

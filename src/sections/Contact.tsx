@@ -82,7 +82,7 @@ export default function Contact() {
         <div className="contact-top">
           <div>
             <h2><span className="cline">Got a role or a project?</span> <span className="cline">Let's talk.</span></h2>
-            <p className="lead">I'm looking for full-time UI/UX roles and freelance work.</p>
+            <p className="lead">I'm looking for full-time product design and UI/UX roles and freelance work.</p>
           </div>
           <Link className="btn btn-accent" href={links.email && `mailto:${links.email}`}>{links.email || '[YOUR EMAIL]'}</Link>
           <p className={ended ? 'result on' : 'result'}>

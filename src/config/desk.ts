@@ -33,7 +33,7 @@ export const deskItems: DeskItem[] = [
   { id: 'glasses', name: 'Glasses', src: glasses, desktop: [224, 82, 930, 372, -8], mobile: [161, 59, 160, 838, -6] },
   { id: 'weekly-plan', name: "Today's plan: sketch the idea, move one pixel, move it back, finish level 12", src: weeklyPlan, desktop: [220, 206, 44, 494, 3], mobile: [158, 148, 12, 1076, 3] },
   { id: 'book', name: 'Book: One more chapter, a bedtime lie', src: book, desktop: [160, 216, 312, 520, 6], mobile: [115, 156, 202, 1040, 6] },
-  { id: 'photo-print', name: 'Photo print of Harsh: Me, off duty', src: photoPrint, desktop: [154, 196, 562, 528, 7], mobile: [111, 141, 208, 1216, 7] },
+  { id: 'photo-print', name: 'Photo print of Harsh', src: photoPrint, desktop: [154, 196, 562, 528, 7], mobile: [111, 141, 208, 1216, 7] },
   { id: 'code-tag', name: 'Code tag that says harsh', src: codeTag, desktop: [172, 62, 776, 540, -7], mobile: [124, 45, 14, 846, -7] },
   { id: 'jaipur-ticket', name: 'Ticket: Made in Jaipur', src: jaipurTicket, desktop: [230, 110, 900, 600, 5], mobile: [166, 79, 14, 1262, 5] },
 ]

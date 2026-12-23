@@ -22,5 +22,7 @@ await Promise.all([
     const from = `${G}${folder}/${file}`, to = `${SLIDES}${n}-${i + 1}-`
     return [...(i ? [] : [slide(from, to + 'thumb.webp', 320)]), slide(from, to + 'sm.webp', 720), slide(from, to + 'lg.webp', n === 'button' ? 1080 : 1440)]
   })),
-  sharp('design/desk/photo-print.png').webp({ quality: 86 }).toFile(OUT + 'photo-print.webp'),
+  // The caption is covered with the card's own white. The original in design/ is unchanged.
+  sharp('design/desk/photo-print.png')
+    .composite([{ input: { create: { width: 230, height: 50, channels: 3, background: '#fff' } }, left: 40, top: 325 }]).webp({ quality: 86 }).toFile(OUT + 'photo-print.webp'),
 ])
