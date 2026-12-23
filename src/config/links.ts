@@ -1,0 +1,21 @@
+// ─────────────────────────────────────────────────────────────
+// ALL LINKS LIVE HERE. Change only the text between the quotes.
+// Leave a value as '' while you don't have it: the site shows a
+// placeholder such as [YOUR EMAIL] and the link does nothing.
+// ─────────────────────────────────────────────────────────────
+export const links = {
+  site: '', // your website's own address once it is live, e.g. 'https://example.com' (needed for the share image)
+
+  email: 'harshjangid2323@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/harsh-vardhan-jangid-b53715376/',
+  resume: '/Harsh-Vardhan-Jangid-Resume.pdf', // this file is in the "public" folder
+
+  behance: 'https://www.behance.net/mrshareeboy',
+  game: 'https://screenshot-spark-replica-2562.lovable.app',
+
+  roadmate: 'https://www.behance.net/gallery/259503735/RoadMate-Roadside-Assistance-App-UIUX-Case-Study',
+  milktrack: 'https://www.behance.net/gallery/257341033/Smart-Dairy-Management-Dashboard',
+  myclinic: 'https://www.behance.net/gallery/255560825/Patient-Management-App-Dashboard-UIUX-Design',
+  furniture: 'https://www.behance.net/gallery/252263369/Furniture-E-commerce-Website-UXUI-Case-Study',
+  healthy: 'https://www.behance.net/gallery/250076109/Healthy-Lifestyle-with-the-Digital-World?platform=direct',
+}

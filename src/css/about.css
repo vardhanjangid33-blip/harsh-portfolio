@@ -1,0 +1,64 @@
+.about { --py: 37px; background-color: var(--surface); padding-block: var(--pad) calc(var(--pad) + 18px); overflow-x: clip; }
+.about-top { display: grid; gap: 32px; }
+.about-text { display: grid; gap: 18px; align-content: start; }
+
+.journey { display: grid; border-radius: 24px; overflow: hidden; margin-block: 64px 80px; }
+.journey li { padding: 28px 24px; min-height: 121px; position: relative; background: #F7F8FE; }
+.journey li > * { display: block; position: relative; }
+.journey .fill { position: absolute; inset: 0; background: var(--c); }
+.journey .tick { position: absolute; right: 18px; top: 18px; opacity: 0; }
+.journey strong { font: 600 24px/1.2 var(--head); margin-top: 3px; }
+.journey li:nth-child(1) { --c: var(--soft-light); }
+.journey li:nth-child(2) { --c: var(--soft); }
+.journey li:nth-child(3) { --c: var(--soft-deep); }
+.journey li:nth-child(4) { --c: var(--primary); color: #fff; }
+.journey li:nth-child(5) { --c: var(--accent); }
+.journey li.locked { color: var(--ink); }
+
+.skills { display: grid; gap: 50px; justify-items: center; }
+.skill { position: relative; width: 100%; max-width: 371px; height: 482px; }
+.skill::before { content: ''; position: absolute; inset: 0; border-radius: 28px; background: var(--back); transform: rotate(var(--br)); }
+.skill-card { position: relative; height: 100%; padding: 32px; border-radius: 28px; overflow: hidden; background-color: var(--face); transform: rotate(var(--cr)); }
+.skill-do { --face: var(--accent); --back: var(--note-blue); --cr: -1.5deg; --br: 4deg; }
+.skill-design { --face: var(--primary); --back: var(--accent); --cr: 1.5deg; --br: -4deg; color: #fff; }
+.skill-build { --face: var(--ink); --back: var(--note-pink); --cr: -1.5deg; --br: 4deg; color: #fff; }
+.skill h3 { font-size: 36px; line-height: 1.05; margin-bottom: 12px; }
+.skill-build p { color: var(--on-dark-soft); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 18px 12px; margin: 10px -8px 0 0; }
+.chip { font-weight: 500; font-size: 17px; line-height: 1.6; padding: 7.4px 18px; border: 2px solid var(--ink); border-radius: 99px; transform: rotate(var(--r)); }
+.chip.white { background: #fff; } .chip.pink { background: var(--note-pink); }
+.chip.ink { background: var(--ink); color: #fff; } .chip.blue { background: var(--primary); color: #fff; }
+
+.skill-design .skill-card {
+  background-image: linear-gradient(to right, transparent 39px, rgb(255 255 255 / .12) 39px), linear-gradient(transparent 39px, rgb(255 255 255 / .12) 39px);
+  background-size: 40px 40px;
+}
+.flower { position: absolute; left: calc(50% - 160px); top: 192px; max-width: none; }
+.cursor { position: absolute; left: calc(50% + var(--mx)); top: calc(50% + var(--y)); color: var(--ink); }
+.cursor svg { position: absolute; left: -13px; top: -19px; }
+.cursor span { display: block; background: var(--c); font-weight: 500; font-size: 16px; line-height: 32px; padding: 0 12px; border-radius: 4px 10px 10px 10px; }
+
+.rows { position: absolute; inset: 236px 0 auto; display: grid; gap: 12px; }
+.row { display: flex; gap: 12px; width: max-content; margin-left: var(--x); }
+.row li { width: 138px; height: 64px; display: grid; place-items: center; text-align: center; background: #F6F4FE; color: var(--ink); border-radius: 16px; font: 600 21px/1 var(--head); }
+
+@media (min-width: 880px) {
+  .skills { grid-template-columns: repeat(2, 371px); justify-content: center; gap: 56px 40px; }
+  .skill-build { grid-column: 1 / -1; }
+}
+@media (min-width: 430px) { .cursor { left: calc(50% + var(--x)); } }
+@media (min-width: 900px) {
+  .about { --py: -25px; }
+  .about-top { grid-template-columns: minmax(0, 530px) minmax(0, 560px); justify-content: space-between; gap: 48px; }
+  .journey { grid-template-columns: repeat(5, 1fr); }
+  .journey li { min-height: 150px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .journey li { padding-inline: 18px; } .journey strong { font-size: 21px; } }
+@media (min-width: 1248px) {
+  .skills { grid-template-columns: repeat(3, 1fr); }
+  .skill-build { grid-column: auto; }
+}
+/* Small phones: shrink the whole card so every chip and label stays inside */
+@media (max-width: 389px) { .skill { width: 342px; max-width: none; zoom: .9; } }
+@media (max-width: 359px) { .skill { zoom: .79; } }

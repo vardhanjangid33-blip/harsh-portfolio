@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harsh Vardhan Jangid | UI/UX and product designer</title>
+    <meta name="description" content="I'm a UI/UX and product designer from Jaipur. I turn ideas into clear, easy-to-use interfaces, and use AI tools to bring some of them to life, including a game." />
+    <meta name="theme-color" content="#F5F7FB" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Harsh Vardhan Jangid | UI/UX and product designer" />
+    <meta property="og:description" content="I'm a UI/UX and product designer from Jaipur. I turn ideas into clear, easy-to-use interfaces, and use AI tools to bring some of them to life, including a game." />
+    <meta property="og:image" content="/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Harsh Vardhan Jangid next to the words: I design it. Then I build it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/share.png" />
+    <!--address-->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Hides the hero for its entrance. If the site's code is slow, everything shows anyway after 1.2 seconds.
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!calm) document.documentElement.classList.add('motion') // the desk may stay in place while scrolling
+      if (!calm && scrollY < 50 && !location.hash) {
+        document.documentElement.classList.add('intro')
+        setTimeout(function () { document.documentElement.classList.remove('intro') }, 1200)
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

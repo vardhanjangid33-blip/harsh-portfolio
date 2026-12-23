@@ -1,0 +1,56 @@
+.desk { --py: -1px; background-color: var(--soft); padding-block: var(--pad); }
+.desk .head { margin-bottom: 32px; gap: 15px; justify-items: start; }
+.desk .head h2 { margin-bottom: 9px; }
+.desk-actions { display: flex; align-items: center; gap: 14px; }
+.hint { display: none; font-size: 15px; line-height: 1.3; font-weight: 500; }
+@media (hover: none) { .hint { display: block; } }
+
+.board {
+  position: relative; width: 100%; max-width: 480px; margin-inline: auto; aspect-ratio: 342 / 1380;
+  border-radius: 32px; overflow: hidden; background-color: var(--primary);
+  background-image: linear-gradient(to right, transparent 39px, rgb(255 255 255 / .12) 39px), linear-gradient(transparent 39px, rgb(255 255 255 / .12) 39px);
+  background-size: 40px 40px;
+}
+
+/* .item is moved by dragging. .art inside it holds the angle, the drop and the lift. */
+.item {
+  position: absolute; width: var(--mw); height: var(--mh); left: var(--ml); top: var(--mt); --a: var(--mr);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.item.held { cursor: grabbing; }
+.item:focus-visible { outline: none; }
+.item:focus-visible .art { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 8px; }
+.art { position: relative; display: block; width: 100%; height: 100%; transform: rotate(var(--a)); }
+.art img, .inline-art, .inline-art svg { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+
+/* Parts for the small surprises */
+.glow { position: absolute; left: 5.94%; top: 2.9%; width: 88.1%; height: 58.06%; border-radius: 6px; background: radial-gradient(circle at 50% 45%, #fff, var(--accent-light)); opacity: 0; }
+.stroke { position: absolute; right: 7.6%; top: 189%; width: 34%; height: 3px; border-radius: 3px; background: #fff; opacity: 0; transform-origin: 100% 50%; }
+[data-id='sticky-note'] { --peel: 0; }
+[data-id='sticky-note'] img { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel) * 34%), calc(100% - var(--peel) * 34%) 100%, 0 100%); }
+.flap { position: absolute; right: 0; bottom: 0; width: 34%; height: 34%; background: #E3A92B; clip-path: polygon(0 0, 100% 0, 0 100%); transform: scale(var(--peel)); transform-origin: 100% 100%; }
+
+@media (min-width: 700px) {
+  .board { max-width: none; aspect-ratio: 1192 / 760; }
+  .item { width: var(--w); height: var(--h); left: var(--l); top: var(--t); --a: var(--r); }
+}
+@media (min-width: 900px) {
+  .desk { --py: -105px; }
+  .desk-actions { flex-direction: row-reverse; }
+}
+
+/* Computer: the desk stays in place for 1.5 screens of scrolling. .motion is set by index.html. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .board { --bw: min(100vw - 2 * var(--side), 1192px, (100svh - 116px) * 1.56842); width: var(--bw); }
+  .motion .desk-hold { background: var(--soft); }
+  .motion .desk-hold::after { content: ''; display: block; height: 150svh; }
+  .motion .desk {
+    --bw: min(100vw - 2 * var(--side), 1192px, (100svh - 116px) * 1.56842);
+    /* distance from the top of this section to the board: padding, heading, one line of text, gaps */
+    --above: calc(var(--pad) + (38px + 22 * var(--f)) * 1.05 + 73px);
+    --room: 92px; /* space above the board: enough for the Tidy button */
+    position: sticky; top: calc(max(var(--room), (100svh - var(--bw) / 1.56842) / 2) - var(--above));
+  }
+}
+/* On taller screens the whole heading fits above the board too */
+@media (min-width: 1024px) and (min-height: 934px) { .motion .desk { --room: 152px; } }
