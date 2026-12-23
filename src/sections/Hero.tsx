@@ -20,7 +20,7 @@ export default function Hero() {
             <a className="btn btn-primary" href="#work">See my work</a>
             <Link className="btn btn-soft" href={links.resume} download>Download resume</Link>
           </div>
-          <p className="small">Open to full-time roles and freelance projects</p>
+          <p className="small">Open to product design and UI/UX roles and freelance projects</p>
         </div>
         <div className="portrait">
           <div className="arch" />
