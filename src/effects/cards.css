@@ -1,0 +1,17 @@
+/* More work: a thin, softly blurred gradient border around the card, on the side where the mouse is.
+   It never covers the artwork. */
+@property --mx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --my { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:is(.cards, .graphics) { isolation: isolate; }
+:is(.cards, .graphics) > li { position: relative; }
+:is(.cards, .graphics) > li::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  /* 1px larger than the card on every side. --tf is the card's own movement, so the border stays even. */
+  left: -1px; right: -1px; top: -1px; height: calc(var(--ch, 0px) + 2px);
+  border-radius: 17px; filter: blur(1px); transform: var(--tf, none); opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle var(--reach, 240px) at calc(var(--mx) + 1px) calc(var(--my) + 1px),
+    var(--primary), #7E6BFF 35%, var(--note-pink) 65%, rgb(255 143 192 / 0));
+}
+:is(.cards, .graphics) > li.lit { transition: --mx .22s ease-out, --my .22s ease-out; }
+:is(.cards, .graphics) > li.lit::before { opacity: 1; }

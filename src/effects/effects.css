@@ -1,0 +1,45 @@
+/* Lighter grid, custom cursor and smoke. The class "fx" on <html> (index.html) switches the lighter grid on. */
+
+/* ── Grid: light everywhere, clearer in a soft circle around the mouse ──
+   Same 24px grid, drawn a little stronger, under a veil in the section's own background colour.
+   The veil leaves about half of the original strength. It opens at (--gx, --gy); --gs is how far, 0 to 1.
+   inherits: false keeps mouse movement from restyling everything inside the section. */
+@property --gx { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gy { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gs { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .fx .pattern {
+    --veil: 80%;
+    --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' fill='none' stroke='%2314182b'%3E%3Cpath stroke-opacity='.12' d='M.5 0v192M24.5 0v192M48.5 0v192M72.5 0v192M96.5 0v192M120.5 0v192M144.5 0v192M168.5 0v192M0 .5h192M0 24.5h192M0 48.5h192M0 72.5h192M0 96.5h192M0 120.5h192M0 144.5h192M0 168.5h192'/%3E%3Cpath stroke-opacity='.15' stroke-width='2' d='M42.5 48.5h12M48.5 42.5v12M138.5 144.5h12M144.5 138.5v12'/%3E%3C/svg%3E");
+    background-image:
+      radial-gradient(circle 260px at var(--gx) var(--gy),
+        color-mix(in srgb, var(--under) calc(var(--veil) * (1 - var(--gs))), transparent),
+        color-mix(in srgb, var(--under) calc(var(--veil) * (1 - .78 * var(--gs))), transparent) 35%,
+        color-mix(in srgb, var(--under) calc(var(--veil) * (1 - .28 * var(--gs))), transparent) 70%,
+        color-mix(in srgb, var(--under) var(--veil), transparent)),
+      var(--lines);
+    background-position: 0 0, max(0px, 50vw - 720px) var(--py, 0px);
+  }
+  .fx .pattern.dark {
+    --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' fill='none' stroke='%23fff'%3E%3Cpath stroke-opacity='.12' d='M.5 0v192M24.5 0v192M48.5 0v192M72.5 0v192M96.5 0v192M120.5 0v192M144.5 0v192M168.5 0v192M0 .5h192M0 24.5h192M0 48.5h192M0 72.5h192M0 96.5h192M0 120.5h192M0 144.5h192M0 168.5h192'/%3E%3Cpath stroke-opacity='.15' stroke-width='2' d='M42.5 48.5h12M48.5 42.5v12M138.5 144.5h12M144.5 138.5v12'/%3E%3C/svg%3E");
+  }
+  .fx :is(.nav, .hero, .more) { --under: var(--bg); }
+  .fx :is(.work, .about) { --under: var(--surface); }
+  .fx .desk { --under: var(--soft); }
+  .fx .play { --under: var(--accent); }
+  .fx .contact { --under: var(--ink); }
+}
+
+/* ── Mouse cursor and smoke ── */
+.fx-mouse, .fx-mouse *, .fx-mouse *::before, .fx-mouse *::after { cursor: none !important; }
+.fx-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; contain: strict; }
+.fx-smoke { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .1; }
+.fx-cursor { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s; will-change: transform; }
+.fx-cursor.on { opacity: 1; }
+.fx-cursor svg { display: block; margin: -4px 0 0 -4px; transform-origin: 4px 4px; transition: transform .18s cubic-bezier(.2, .8, .3, 1); overflow: visible; }
+.fx-cursor .left, .fx-cursor .wheel-in { transition: fill .12s, stroke .12s; }
+.fx-cursor.over svg { transform: scale(1.12); }
+.fx-cursor.over .wheel-in { stroke: var(--accent); }
+.fx-cursor.down svg { transform: scale(.92); }
+.fx-cursor.down .left { fill: #7E93FF; }
